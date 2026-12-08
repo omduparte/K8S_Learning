@@ -1,2 +1,12 @@
-# K8S_Learning
-My daily Kubernetes learning journey: notes, YAML files and hands-on practice with kind.
+# My Kubernetes Learning
+
+I am a PGCP-ITISS student at CDAC, and I want to build my career in security.
+In this repo, I share what I learn about Kubernetes, day by day.
+
+I write notes in simple words, practise on my own machine using kind,
+and add the YAML files and commands I try. I am still learning, so I will
+keep improving these notes as I understand more.
+
+## Progress
+
+- Day 01: Kubernetes basics, architecture and the `kubectl apply` flow
