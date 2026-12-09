@@ -60,3 +60,24 @@ The physical hardware or virtual resources at the bottom.
 ```bash
 kind create cluster --name=tws-cluster --config=config.yml
 ```
+
+
+## Context
+
+A **context** in Kubernetes is a saved set of connection details in the kubeconfig file. It tells `kubectl` which cluster to talk to, which user to use, and optionally which namespace.
+
+```bash
+# List all available contexts
+kubectl config get-contexts
+
+# List only the names of the available contexts
+kubectl config get-contexts -o name
+
+# Display the name of the current context
+kubectl config current-context
+
+# Switch to a different context
+kubectl config use-context <context-name>
+```
+
+With kind, the context name is `kind-` plus the cluster name. For my cluster it is `kind-tws-cluster`.
