@@ -9,4 +9,5 @@ keep improving these notes as I understand more.
 
 ## Progress
 
-- Day 01: Kubernetes basics, architecture and the `kubectl apply` flow
+- Day 01: Kubernetes basics, architecture, the `kubectl apply` flow and Kubernetes context.
+- Day 02: Pods, imperative vs declarative approach, pod.yaml and basic kubectl commands
