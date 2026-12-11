@@ -12,3 +12,4 @@ keep improving these notes as I understand more.
 - Day 01: Kubernetes basics, architecture, the `kubectl apply` flow and Kubernetes context.
 - Day 02: Pods, imperative vs declarative approach, pod.yaml and basic kubectl commands
 - Day 03: ReplicaSet, Deployment, scaling, rolling updates and rollback
+- Day 04: Services: ClusterIP, NodePort, LoadBalancer, ExternalName
