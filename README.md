@@ -14,3 +14,4 @@ keep improving these notes as I understand more.
 - Day 03: ReplicaSet, Deployment, scaling, rolling updates and rollback
 - Day 04: Services: ClusterIP, NodePort, LoadBalancer, ExternalName
 - Day 05: Namespaces, built-in namespaces and cross-namespace communication
+- Day 06: Multi-container Pods: Init container vs Sidecar container
