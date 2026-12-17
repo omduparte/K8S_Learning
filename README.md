@@ -16,3 +16,4 @@ keep improving these notes as I understand more.
 - Day 05: Namespaces, built-in namespaces and cross-namespace communication
 - Day 06: Multi-container Pods: Init container vs Sidecar container
 - Day 07: Resource requests and limits, QoS classes, LimitRange
+- Day 08: HPA and VPA: autoscaling Pods horizontally and vertically
