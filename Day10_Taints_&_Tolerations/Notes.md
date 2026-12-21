@@ -95,3 +95,70 @@ kubectl get nodes --show-labels
 # See on which node the Pods are running
 kubectl get pods -o wide
 ```
+
+## Practice
+
+### 1. NoSchedule
+
+```bash
+# Taint both workers (the control plane is already tainted)
+kubectl taint nodes tws-cluster-worker gpu=true:NoSchedule
+kubectl taint nodes tws-cluster-worker2 gpu=true:NoSchedule
+
+# Pod without toleration: stays Pending
+kubectl apply -f pod-no-toleration.yml
+kubectl get pods
+kubectl describe pod no-toleration        # see the 'untolerated taint' event
+
+# Pod with toleration: gets scheduled
+kubectl apply -f pod-toleration.yml
+kubectl get pods -o wide
+
+# The Pending Pod starts as soon as we remove a taint
+kubectl taint nodes tws-cluster-worker gpu=true:NoSchedule-
+kubectl get pods -o wide
+```
+
+### 2. Dedicated node (taint + toleration + nodeSelector)
+
+```bash
+kubectl taint nodes tws-cluster-worker gpu=true:NoSchedule
+kubectl label nodes tws-cluster-worker dedicated=gpu
+kubectl apply -f pod-dedicated.yml
+kubectl get pods -o wide
+```
+
+### 3. NoExecute (eviction)
+
+```bash
+kubectl apply -f deploy-noexecute.yml
+kubectl get pods -o wide
+kubectl taint nodes tws-cluster-worker2 maintenance=true:NoExecute
+kubectl get pods -o wide -w               # Pods on worker2 are evicted after 60 seconds
+kubectl taint nodes tws-cluster-worker2 maintenance=true:NoExecute-
+```
+
+### Clean up
+
+```bash
+kubectl delete -f pod-no-toleration.yml -f pod-toleration.yml -f pod-exists.yml -f pod-dedicated.yml -f deploy-noexecute.yml
+kubectl taint nodes tws-cluster-worker gpu-
+kubectl taint nodes tws-cluster-worker2 gpu-
+kubectl label nodes tws-cluster-worker dedicated-
+```
+
+## Use cases
+
+- Dedicated nodes for GPU or high-memory workloads
+- Separating production and testing workloads
+- Draining a node for maintenance (`kubectl drain` cordons the node and evicts the Pods)
+- Keeping the control plane free of application Pods
+
+## Taints vs nodeSelector
+
+| | Taint and toleration | nodeSelector |
+|---|---|---|
+| Works from | The node side (repels) | The Pod side (attracts) |
+| Purpose | Keep unwanted Pods **out** | Send a Pod **to** certain nodes |
+
+They solve different halves of the problem, so they are often used together.
