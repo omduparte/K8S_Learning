@@ -19,3 +19,4 @@ keep improving these notes as I understand more.
 - Day 08: HPA and VPA: autoscaling Pods horizontally and vertically
 - Day 09: Probes: startup, liveness and readiness probes
 - Day 10: Taints and Tolerations: controlling which Pods can run on which nodes
+- Day 11: ConfigMaps and Secrets: separating configuration from application code
