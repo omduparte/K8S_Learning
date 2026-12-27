@@ -127,3 +127,21 @@ curl -H "Host: bar.local" http://localhost:8080/    # bar
 ```bash
 kubectl delete -f ingress-host.yml -f apps.yml
 ```
+
+## Notes
+
+- Ingress works only for **HTTP and HTTPS**. For other TCP/UDP traffic, use a Service of type NodePort or LoadBalancer.
+- An Ingress can send traffic only to Services in its **own namespace**.
+- Without an Ingress controller installed, the Ingress object is created but nothing happens, and `ADDRESS` stays empty.
+- The controller itself is exposed with **one** Service (LoadBalancer or NodePort). This is the one shared load balancer that saves money.
+- HTTPS is set with a TLS Secret (Day 11) in the Ingress:
+
+```yaml
+spec:
+  tls:
+    - hosts:
+        - myapp.com
+      secretName: myapp-tls
+```
+
+- The community `ingress-nginx` project was **retired in March 2026**. Existing installs keep working, so it is fine for local learning, but it gets no security updates, so don't use it for new production clusters. Alternatives are Traefik, F5 NGINX Ingress Controller, and **Gateway API**, the newer replacement for Ingress. The Ingress API itself still works but gets no new features.
