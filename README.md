@@ -20,3 +20,4 @@ keep improving these notes as I understand more.
 - Day 09: Probes: startup, liveness and readiness probes
 - Day 10: Taints and Tolerations: controlling which Pods can run on which nodes
 - Day 11: ConfigMaps and Secrets: separating configuration from application code
+- Day 12: Ingress: routing external HTTP/HTTPS traffic (path-based and host-based)
